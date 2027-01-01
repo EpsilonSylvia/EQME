@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <meta charset="UTF-8">
+    <title>Recommendations</title>
+
+    <script>if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}</script>
+    <link rel="stylesheet" href="css/style.css?v=20261016b">
+
+  </head>
+
+  <body data-requires-login>
+
+    <nav class="navbar">
+
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="EqualizeME logo" class="logo-light">
+        <img src="images/logo-dark.png" alt="EqualizeME logo" class="logo-dark">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="test.html">Sound Test</a></li>
+        <li class="nav-group">
+          <a href="results.html">Results</a>
+          <ul class="nav-submenu">
+            <li><a href="profile-history.html">Report</a></li>
+          </ul>
+        </li>
+        <li><a href="recommendations.html">Recommendations</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="profile-menu">
+          <button class="profile-avatar" id="profileAvatarBtn"
+            aria-haspopup="true" aria-expanded="false">
+            👤
+          </button>
+          <div class="dropdown" id="profileDropdown">
+            <div class="signed-in" id="nav-signed-in" hidden></div>
+            <a href="profile.html" id="nav-profile">Profile</a>
+            <a href="profile-history.html" id="nav-history" style="display:none;">Report</a>
+            <a href="admin.html" id="nav-admin" style="display:none;">Admin</a>
+            <a href="login.php" id="nav-login">Login</a>
+            <a href="login.php?tab=register" id="nav-register">Register</a>
+            <a href="logout.php" id="nav-logout" class="dropdown-logout"
+              style="display:none;">Logout</a>
+          </div>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="theme-toggle"
+        aria-label="Toggle dark mode">🌙</button>
+
+    </nav>
+
+    <section class="section">
+
+      <h1 class="section-title">Recommendations</h1>
+
+      <div class="scope-bar" id="scope-bar" hidden>
+        <span class="scope-label">Matched against</span>
+        <div class="scope-toggle">
+          <button class="scope-btn is-on" data-scope="overall">All my tests</button>
+          <button class="scope-btn" data-scope="latest">Most recent test only</button>
+        </div>
+        <span class="scope-note" id="scope-note"></span>
+      </div>
+
+      <div class="result-block" id="iem-block">
+        <h2 class="result-heading">IEM Recommendations</h2>
+        <p class="result-sub">
+          The closest matches to your target, then sorted by price.
+        </p>
+        <div class="iem-grid" id="iem-grid">
+          <p>Loading recommendations...</p>
+        </div>
+      </div>
+
+      <!-- A few recent tests sit with the recommendations so a suggestion
+           can be read against the tests that produced it. The full list
+           is the History page; this is the part worth having here. -->
+      <div class="result-block" id="history-block" hidden>
+        <h2 class="result-heading">Recent Tests</h2>
+        <p class="result-sub" id="history-sub"></p>
+        <div id="history-list"></div>
+        <a class="history-more" id="history-more" href="profile-history.html"
+          hidden>Open the full history</a>
+      </div>
+
+      <div class="results-actions">
+        <a class="results-secondary" href="results.html">Back to your results</a>
+      </div>
+
+    </section>
+
+<!-- Chart.js draws the frequency-response curve on each IEM card.
+         Loaded before script.js so renderIemCurve() can see it; if the
+         CDN is unreachable the cards still render, just without charts. -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <script src="js/script.js?v=20261016b"></script>
+    <!-- No loadRecommendations() call here. script.js already runs it from
+         its DOMContentLoaded handler, and an inline call fires earlier, so
+         having both ran the whole page load twice. -->
+
+
+  </body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>EqualizeME</title>
+        <script>if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}</script>
+        <link rel="stylesheet" href="css/style.css?v=20261016b">
+    </head>
+
+    <body>
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="EqualizeME logo"
+                    class="logo-light">
+                <img src="images/logo-dark.png" alt="EqualizeME logo"
+                    class="logo-dark">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="test.html">Sound Test</a></li>
+        <li class="nav-group">
+          <a href="results.html">Results</a>
+          <ul class="nav-submenu">
+            <li><a href="profile-history.html">Report</a></li>
+          </ul>
+        </li>
+                <li><a href="recommendations.html">Recommendations</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <div class="profile-menu">
+                    <button class="profile-avatar" id="profileAvatarBtn"
+                        aria-haspopup="true" aria-expanded="false">
+                        👤
+                    </button>
+                    <div class="dropdown" id="profileDropdown">
+                      <div class="signed-in" id="nav-signed-in" hidden></div>
+                        <a href="profile.html" id="nav-profile">Profile</a>
+                        <a href="profile-history.html" id="nav-history" style="display:none;">Report</a>
+                        <a href="admin.html" id="nav-admin" style="display:none;">Admin</a>
+                        <a href="login.php" id="nav-login">Login</a>
+                        <a href="login.php?tab=register" id="nav-register">Register</a>
+                        <a href="logout.php" id="nav-logout"
+                            class="dropdown-logout"
+                            style="display:none;">Logout</a>
+                    </div>
+                </div>
+            </div>
+
+            <button id="themeToggle" class="theme-toggle"
+                aria-label="Toggle dark mode">🌙</button>
+
+        </nav>
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <h1>
+                    Find Your Perfect Sound.
+                </h1>
+
+                <p>
+                    EqualizeME helps you discover your ideal IEM based on your
+                    personal listening preference.
+                </p>
+
+                <a class="btn" href="test.html">
+                    Start Test
+                </a>
+
+            </div>
+
+            <div class="hero-card">
+
+                <h2>
+                    EqualizeME
+                </h2>
+
+                <p>
+                    Bass. Mids. Treble. <br>
+                    Find your sound signature.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Features
+            </h2>
+
+            <div class="card-container">
+
+                <div class="card">
+                    <h3>Sound Test</h3>
+                    <p>Analyze your preferred audio style.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Profile</h3>
+                    <p>Make your personal sound profile.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Recommendations</h3>
+                    <p>Find IEMs that match you.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 EqualizeME
+        </footer>
+
+        <script src="js/script.js?v=20261016b"></script>
+
+    </body>
+</html>

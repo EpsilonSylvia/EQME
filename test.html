@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Sound Test — EqualizeME</title>
+    <script>if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}</script>
+    <link rel="stylesheet" href="css/style.css?v=20261016b">
+    <style>
+      /* Everything colored here pulls from the shared variables in
+         css/style.css (--card-bg, --accent, --border, etc.) so this page
+         follows light/dark mode the same way the rest of the site does,
+         instead of keeping its own separate dark "console" palette. */
+
+      .test-wrap {
+        max-width: 720px;
+        margin: 56px auto;
+        padding: 0 24px;
+      }
+
+      .test-panel {
+        position: relative;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        padding: 40px 48px 48px;
+        box-shadow: 0 15px 40px var(--shadow-color);
+        overflow: hidden;
+      }
+
+      .loading-overlay {
+        position: absolute;
+        inset: 0;
+        background: var(--card-bg);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        z-index: 10;
+        transition: opacity 0.4s ease;
+      }
+
+      .loading-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .loading-spinner {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 3px solid var(--border);
+        border-top-color: var(--accent);
+        animation: spin 0.9s linear infinite;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .loading-text {
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        text-transform: uppercase;
+      }
+
+      .readout {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        color: var(--accent-2);
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .readout .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 8px var(--accent);
+        animation: blink 1.6s ease-in-out infinite;
+      }
+
+      @keyframes blink { 50% { opacity: 0.25; } }
+
+      .test-panel h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin: 18px 0 6px;
+        color: var(--text);
+      }
+
+      .subtext {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin: 0 0 32px;
+      }
+
+      /* ---- Written pre-quiz ---- */
+      .quiz-q {
+        margin-bottom: 26px;
+      }
+
+      .quiz-q .quiz-prompt {
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+
+      .quiz-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .quiz-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 0.92rem;
+        color: var(--text);
+        cursor: pointer;
+        transition: border-color 0.15s ease;
+      }
+
+      .quiz-option:hover { border-color: var(--accent); }
+
+      .quiz-option input { accent-color: var(--accent); margin: 0; }
+
+      .quiz-option.picked {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+
+      #quiz-screen { display: none; }
+
+      #quiz-error {
+        color: var(--danger);
+        font-size: 0.88rem;
+        min-height: 20px;
+        margin-bottom: 8px;
+      }
+
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .option {
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 26px 22px;
+        text-align: center;
+        transition: border-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+      }
+
+      .option.playing { border-color: var(--accent); }
+
+      /* Once played, the whole card becomes the "I prefer this" button */
+      .option.selectable {
+        cursor: pointer;
+      }
+
+      .option.selectable:hover {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+
+      .option.selectable:active {
+        transform: scale(0.98);
+      }
+
+      .option.chosen {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+
+      .option .label {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+        color: var(--text);
+      }
+
+      .option .tag {
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      /* Level meter — animates while playing */
+      .meter {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 4px;
+        height: 28px;
+        margin-bottom: 18px;
+      }
+
+      .meter .bar {
+        width: 5px;
+        height: 20%;
+        background: var(--border);
+        border-radius: 2px;
+        transition: background 0.2s ease;
+      }
+
+      .option.playing .meter .bar {
+        background: var(--accent);
+        animation: levels 0.9s ease-in-out infinite;
+      }
+
+      .option.playing .meter .bar:nth-child(1) { animation-delay: 0s; }
+      .option.playing .meter .bar:nth-child(2) { animation-delay: 0.1s; }
+      .option.playing .meter .bar:nth-child(3) { animation-delay: 0.2s; }
+      .option.playing .meter .bar:nth-child(4) { animation-delay: 0.05s; }
+      .option.playing .meter .bar:nth-child(5) { animation-delay: 0.15s; }
+
+      @keyframes levels {
+        0%, 100% { height: 20%; }
+        50% { height: 90%; }
+      }
+
+      .test-panel button {
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 600;
+        padding: 11px 16px;
+        margin: 4px 0;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        transition: transform 0.08s ease, opacity 0.15s ease;
+      }
+
+      .test-panel button:active:not(:disabled) { transform: scale(0.98); }
+
+      .play-btn {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #161a23;
+      }
+
+      .test-panel button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .test-panel button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* Hint text shown inside the card once it's playable/selectable */
+      .prefer-hint {
+        margin-top: 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        letter-spacing: 0.01em;
+      }
+
+      .option.selectable .prefer-hint,
+      .option.chosen .prefer-hint {
+        color: var(--accent-2);
+      }
+
+      #status {
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        text-align: center;
+        min-height: 20px;
+      }
+
+      /* ---- Transport: one playback, switch A/B in place ---- */
+
+      .transport {
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+
+      .track-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .track-id {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        min-width: 0;
+      }
+
+      .track-title {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Which part of the song this is. A difference obvious in a chorus
+         can be inaudible in an intro, so it is worth saying. */
+      .track-section {
+        flex: none;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent-2);
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 3px 10px;
+      }
+
+      .track-time {
+        flex: none;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Height fixed in CSS; the canvas resizes its own backing store to
+         match, so the drawing is not stretched on one screen and squashed
+         on another. */
+      .waveform {
+        display: block;
+        width: 100%;
+        height: 110px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        touch-action: none;   /* so dragging seeks instead of scrolling */
+      }
+
+      /* Prefixed with .test-panel on purpose. The base rule above is
+         `.test-panel button { width: 100% }` -- one class and one element,
+         which outranks a bare class. Without the prefix these widths lose,
+         the rewind button stretches across the whole row and the A/B
+         switch is pushed off the edge of the card. */
+      .test-panel .transport-btn {
+        flex: none;
+        width: 52px;
+        margin: 0 !important;
+        padding: 11px 0 !important;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: 1rem !important;
+      }
+
+      .test-panel .transport-btn:disabled { opacity: 0.35; }
+
+      .transport-controls {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .test-panel .transport-play {
+        flex: 1;
+        width: auto;
+        margin: 0 !important;
+      }
+
+      .ab-switch {
+        flex: none;
+        display: flex;
+        gap: 6px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 5px;
+      }
+
+      .test-panel .ab-btn {
+        width: 56px;
+        padding: 10px 0 !important;
+        margin: 0 !important;
+        border-radius: 8px !important;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+      }
+
+      .test-panel .ab-btn.active {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #161a23;
+      }
+
+      .test-panel .ab-btn:disabled { opacity: 0.35; }
+
+      .transport-hint {
+        text-align: center;
+        margin-bottom: 20px !important;
+        font-size: 0.85rem;
+      }
+
+      /* Without the play buttons these are labels rather than controls, so
+         they sit lower and lighter than before. */
+      .pair .option { padding: 18px 16px; }
+
+      #done-screen { display: none; }
+      #test-screen { display: none; }
+
+      /* ── The pre-quiz preview panel ───────────────────────────────── */
+      /*
+         Fixed to the corner rather than inline with the options, for two
+         reasons: the questions are a scrolling list and an inline player
+         would move as you answer, and a panel that stays put reads as one
+         thing that changes rather than four things that appear.
+      */
+      .quiz-preview {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 40;
+
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 330px;
+        padding: 12px 14px;
+
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 14px 34px -12px var(--shadow-color);
+
+        /* Slides out of the way rather than vanishing, and is unclickable
+           while hidden so the stop button cannot be hit by accident. */
+        opacity: 0;
+        transform: translateY(14px);
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+
+      .quiz-preview.is-open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .qp-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 22px;
+        flex: none;
+      }
+
+      .qp-bars span {
+        width: 4px;
+        height: 30%;
+        border-radius: 2px;
+        background: var(--accent);
+        animation: qp-levels 0.9s ease-in-out infinite;
+      }
+
+      .qp-bars span:nth-child(2) { animation-delay: 0.12s; }
+      .qp-bars span:nth-child(3) { animation-delay: 0.24s; }
+      .qp-bars span:nth-child(4) { animation-delay: 0.06s; }
+
+      @keyframes qp-levels {
+        0%, 100% { height: 30%; }
+        50% { height: 100%; }
+      }
+
+      .qp-text { min-width: 0; }
+
+      .qp-title {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--text);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .qp-hint {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        opacity: 0.75;
+        margin-top: 2px;
+        white-space: nowrap;
+      }
+
+      .qp-sub {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .qp-stop {
+        flex: none;
+        margin-left: auto;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        background: var(--pill-bg);
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        line-height: 1;
+      }
+
+      .qp-stop:hover { color: var(--text); }
+
+      @media (max-width: 560px) {
+        .quiz-preview { right: 12px; left: 12px; bottom: 12px; max-width: none; }
+      }
+
+      /* ── Hear your profile on any song ────────────────────────────── */
+
+      #song-search {
+        margin: 28px 0 24px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        text-align: left;
+      }
+
+      .song-heading {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin: 0 0 6px;
+        color: var(--text);
+      }
+
+      .song-intro { margin-bottom: 16px !important; font-size: 0.9rem; }
+
+      .song-form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .song-form input {
+        flex: 1;
+        font-family: inherit;
+        font-size: 0.92rem;
+        padding: 11px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--pill-bg);
+        color: var(--text);
+      }
+
+      .test-panel .song-go {
+        flex: none;
+        width: auto;
+        margin: 0 !important;
+        padding: 11px 22px !important;
+      }
+
+      .test-panel .song-trending {
+        flex: none;
+        width: auto;
+        margin: 0 !important;
+        padding: 11px 18px !important;
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+
+      .test-panel .song-trending:hover { border-color: var(--accent); }
+
+      .song-status {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        min-height: 18px;
+        margin-bottom: 8px;
+        line-height: 1.5;
+      }
+
+      .song-status.bad { color: var(--danger); }
+
+      /* Capped and scrollable: eight results should not push the
+         Recommendations button off the bottom of the screen. */
+      .song-results {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 260px;
+        overflow-y: auto;
+      }
+
+      .test-panel .song-result {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2px 12px;
+        width: 100%;
+        text-align: left;
+        margin: 0 !important;
+        padding: 10px 14px !important;
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-weight: 400 !important;
+      }
+
+      .test-panel .song-result:hover { border-color: var(--accent); }
+
+      .song-title {
+        font-weight: 600;
+        font-size: 0.9rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .song-artist {
+        grid-column: 1;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .song-length {
+        grid-row: 1 / span 2;
+        grid-column: 2;
+        align-self: center;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .song-player { margin-top: 16px; }
+
+      .song-now-playing {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+        min-height: 20px;
+        margin-bottom: 10px;
+      }
+
+      .song-controls {
+        display: flex;
+        gap: 10px;
+      }
+
+      .test-panel .song-transport {
+        flex: 1;
+        width: auto;
+        margin: 0 !important;
+      }
+
+      /* The A/B of this section: profile applied, or flat. Styled as a
+         toggle rather than two buttons so it is obvious that one state is
+         always active. */
+      .test-panel .song-eq {
+        flex: none;
+        width: auto;
+        margin: 0 !important;
+        padding: 11px 20px !important;
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+      }
+
+      .test-panel .song-eq.is-on {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-color: transparent;
+        color: #161a23;
+      }
+
+      #done-screen .profile-line {
+        text-align: left;
+        font-size: 0.9rem;
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 18px 20px;
+        border-radius: 10px;
+        margin: 20px 0 28px;
+        line-height: 1.7;
+        white-space: pre-line;
+      }
+
+      @media (max-width: 560px) {
+        .pair { grid-template-columns: 1fr; }
+        .test-panel { padding: 32px 24px 36px; }
+      }
+    </style>
+  </head>
+  <body data-requires-login>
+
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="EqualizeME logo" class="logo-light">
+        <img src="images/logo-dark.png" alt="EqualizeME logo" class="logo-dark">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="test.html">Sound Test</a></li>
+        <li class="nav-group">
+          <a href="results.html">Results</a>
+          <ul class="nav-submenu">
+            <li><a href="profile-history.html">Report</a></li>
+          </ul>
+        </li>
+        <li><a href="recommendations.html">Recommendations</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="profile-menu">
+          <button class="profile-avatar" id="profileAvatarBtn"
+            aria-haspopup="true" aria-expanded="false">
+            👤
+          </button>
+          <div class="dropdown" id="profileDropdown">
+            <div class="signed-in" id="nav-signed-in" hidden></div>
+            <a href="profile.html" id="nav-profile">Profile</a>
+            <a href="profile-history.html" id="nav-history" style="display:none;">Report</a>
+            <a href="admin.html" id="nav-admin" style="display:none;">Admin</a>
+            <a href="login.php" id="nav-login">Login</a>
+            <a href="login.php?tab=register" id="nav-register">Register</a>
+            <a href="logout.php" id="nav-logout" class="dropdown-logout"
+              style="display:none;">Logout</a>
+          </div>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </nav>
+
+    <div class="test-wrap">
+      <div class="test-panel">
+
+        <div class="loading-overlay hidden" id="loadingOverlay">
+          <div class="loading-spinner"></div>
+          <div class="loading-text">Preparing your test…</div>
+        </div>
+
+        <div id="track-picker">
+          <div class="readout"><span class="dot"></span><span>Step 1 of
+              2</span></div>
+          <h1>A few quick questions</h1>
+          <p class="subtext">First, six short questions about what you like —
+            no audio yet. Your answers give the listening test a head start,
+            so it lands on a more accurate result.</p>
+          <p class="subtext">Then comes the listening part: two clips from each
+            of 5 songs, 10 in total. For every clip you'll hear two versions,
+            A and B — the same audio with different EQ — and pick whichever
+            sounds better.</p>
+          <p class="subtext">Use headphones or IEMs if you can, and keep your
+            volume consistent throughout.</p>
+
+          <button class="play-btn" id="start-test-btn" onclick="beginQuiz()">Get
+            Started</button>
+        </div>
+
+        <!-- The whole "before we begin" screen was removed on request: first
+             the terms block, then the apparatus question with it. Get Started
+             now opens the six written questions directly.
+
+             Nothing was deleted behind it. api/terms.php,
+             users.terms_accepted_at, api/apparatus.php and
+             auditory_profiles.apparatus are all still in place and still
+             work; they simply have nothing feeding them, so apparatus is
+             recorded as NULL. Restoring the step is putting this markup
+             back, not rebuilding the endpoints. The removed block is in git
+             history. -->
+
+        <div id="quiz-screen">
+          <div class="readout"><span class="dot"></span><span>Step 1 of 2 —
+              preferences</span></div>
+          <h1>What do you like?</h1>
+          <p class="subtext">Answer honestly rather than technically — there
+            are no wrong answers here.</p>
+
+          <div id="quiz-questions"></div>
+
+          <div id="quiz-error"></div>
+          <button class="play-btn" id="quiz-submit-btn" onclick="submitQuiz()">Continue
+            to Listening Test</button>
+        </div>
+
+        <div id="test-screen">
+          <div class="readout" id="progress">
+            <span class="dot"></span>
+            <span>Starting test...</span>
+          </div>
+          <h1>Which do you prefer?</h1>
+          <p class="subtext">The song keeps playing while you switch between A
+            and B, so you can hear the difference in the same moment of music.</p>
+          <!-- One transport, not two players. The file plays through once
+               and the A/B buttons change the filter in place. -->
+          <div class="transport">
+
+            <div class="track-header">
+              <div class="track-id">
+                <span class="track-title" id="track-title"></span>
+                <span class="track-section" id="track-section"></span>
+              </div>
+              <span class="track-time" id="track-time">0:00 / 0:00</span>
+            </div>
+
+            <!-- The whole file, drawn once. Click or drag to move the
+                 playhead. -->
+            <canvas id="waveform" class="waveform"
+              title="Click anywhere to jump to that point"></canvas>
+
+            <div class="transport-controls">
+              <button class="play-btn transport-btn" id="rewind-btn" disabled
+                onclick="rewindPlayback()" title="Back to the start">⏮</button>
+
+              <button class="play-btn transport-play" id="play-toggle"
+                onclick="togglePlayback()">▶ Play</button>
+
+              <div class="ab-switch">
+                <button class="ab-btn" id="side-a"
+                  onclick="playSide('A')">A</button>
+                <button class="ab-btn" id="side-b"
+                  onclick="playSide('B')">B</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="subtext transport-hint">Switch back and forth a few times.
+            Pick whichever you would rather keep listening to.</p>
+
+          <div class="pair">
+            <div class="option" id="option-a">
+              <div class="label">A</div>
+              <div class="tag">Sample A</div>
+              <div class="prefer-hint" id="hint-a">Listen to both to unlock</div>
+            </div>
+            <div class="option" id="option-b">
+              <div class="label">B</div>
+              <div class="tag">Sample B</div>
+              <div class="prefer-hint" id="hint-b">Listen to both to unlock</div>
+            </div>
+          </div>
+
+          <div id="status">Loading...</div>
+        </div>
+
+        <div id="done-screen">
+          <div class="readout"><span class="dot"></span><span>Test
+              complete</span></div>
+          <h1>Here's your profile</h1>
+          <p class="subtext">This is the EQ curve we learned from your
+            answers.</p>
+          <div class="profile-line" id="profile-output"></div>
+
+          <!-- SECOND ASSESSMENT
+               The ten comparisons measured what the listener PICKED. The
+               what they measured was not checked against anything real.
+               The k-nearest-neighbour search finds the closest earphones
+               in the catalogue, and the system proposes a small move
+               towards what those actually deliver -- then asks the
+               listener to settle it on a whole song rather than a
+               two-second clip.
+
+               Hidden unless the server finds a gap worth asking about --
+               see api/second_assessment.php, which returns
+               available:false when the profile already sits where the
+               catalogue lives. -->
+          <div id="second-assessment" hidden>
+            <h2 class="song-heading">One more comparison</h2>
+            <p class="subtext">Your result sits a little away from what the
+              closest matching earphones actually deliver. Play a song,
+              switch between the two versions, and pick the one you would
+              rather keep. Neither is marked, and either answer is a useful
+              one.</p>
+
+            <div class="sa-options">
+              <button type="button" class="sa-option" id="sa-left"
+                onclick="saPreview('left')">Version 1</button>
+              <button type="button" class="sa-option" id="sa-right"
+                onclick="saPreview('right')">Version 2</button>
+            </div>
+
+            <p class="subtext sa-hint" id="sa-hint">Pick a song below first,
+              then switch between the two versions while it plays.</p>
+
+            <div class="sa-confirm">
+              <button type="button" class="play-btn" id="sa-choose"
+                onclick="saChoose()" disabled>Keep this one</button>
+            </div>
+
+            <p class="sa-result" id="sa-result"></p>
+          </div>
+
+          <!-- Deliberately after the profile, not inside the test.
+               The ten questions use curated tracks because a measuring
+               instrument needs controlled material — one listener's result
+               is only comparable to another's if both heard the same thing.
+               Once the profile exists that no longer applies, and hearing
+               it on music the listener chose is the clearest demonstration
+               of what it actually means.
+
+               Hidden until a profile exists, and hidden for good if
+               js/songSearch.js fails to load. Nothing above depends on it. -->
+          <div id="song-search" hidden>
+            <h2 class="song-heading">Hear it on any song</h2>
+            <!-- Says what the catalogue is, before anyone searches for a
+                 chart song and concludes the search is broken. -->
+            <p class="subtext song-intro">Play anything with your profile
+              applied, then switch to flat to hear the difference. This is
+              Audius — a catalogue of independent artists, so genres and
+              moods find more than chart titles do.</p>
+
+            <form class="song-form" onsubmit="songSearch(event)">
+              <input type="text" id="song-query" placeholder="A song, artist, genre or mood"
+                autocomplete="off">
+              <button type="submit" class="play-btn song-go">Search</button>
+              <button type="button" class="song-trending" onclick="songTrending()"
+                title="What's popular on Audius this week">Popular</button>
+            </form>
+
+            <div class="song-status" id="song-status"></div>
+            <div class="song-results" id="song-results"></div>
+
+            <div class="song-player">
+              <div class="song-now-playing" id="song-now-playing"></div>
+              <div class="song-controls">
+                <button class="play-btn song-transport" id="song-play-toggle"
+                  onclick="songTogglePlay()" disabled>▶ Play</button>
+                <button class="song-eq is-on" id="song-eq-toggle"
+                  onclick="songToggleEq()">Your profile</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="play-btn"
+            onclick="songStop(); window.location.href='results.html';">See Your
+            Results</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bump the ?v= on EVERY file that changed, every time. A file edited
+         after it has already been served under a given marker will be read
+         from cache, and the failure looks like a missing function rather
+         than a stale file: songSearch.js gained songSetGains() under an
+         unchanged marker once, and the console reported it as undefined
+         while the server was serving the correct copy all along. -->
+    <script src="js/script.js?v=20261016b"></script>
+    <script src="js/adaptiveTest.js?v=20261009a"></script>
+    <!-- Loaded last and depended on by nothing. It reads EQ_BANDS and
+         escapeHtml() from script.js, and showDoneScreen() calls into it
+         only if it is present. -->
+    <script src="js/songSearch.js?v=20261009a"></script>
+    <!-- Depends on songSearch.js for the shared audio graph, so it loads
+         after it. Also optional: wireQuizHighlighting() checks that
+         quizPreview() exists before calling it. -->
+    <script src="js/quizPreview.js?v=20261009a"></script>
+    <script>
+      // ===== Loading overlay: hides once the test signals it's ready =====
+      (function () {
+        const overlay = document.getElementById('loadingOverlay');
+        const progress = document.getElementById('progress');
+        if (!overlay || !progress) return;
+
+        const hideOverlay = () => overlay.classList.add('hidden');
+
+        // Hide as soon as the readout text changes away from the initial
+        // "Starting test..." message (adaptiveTest.js updates this once
+        // the first round is ready to play).
+        const observer = new MutationObserver(() => {
+          if (!progress.textContent.includes('Starting test')) {
+            hideOverlay();
+            observer.disconnect();
+          }
+        });
+        observer.observe(progress, { childList: true, subtree: true, characterData: true });
+
+        // Safety net: never block the UI for more than 6 seconds even if
+        // the readout text doesn't change as expected.
+        setTimeout(hideOverlay, 6000);
+      })();
+
+      // ===== "I prefer this" merged into the option card =====
+      // Wraps the existing chooseSide(...) calls (defined in adaptiveTest.js)
+      // so the whole card becomes clickable once it has been played.
+      (function () {
+        // No per-card play button any more. The cards are labels you choose
+        // between; playing and switching happen in the transport above them,
+        // so there is nothing inside a card to click except the card itself.
+        const cards = [
+          { el: document.getElementById('option-a'), hint: document.getElementById('hint-a'), side: 'A' },
+          { el: document.getElementById('option-b'), hint: document.getElementById('hint-b'), side: 'B' }
+        ];
+
+        cards.forEach(card => {
+          if (!card.el) return;
+
+          const onCardClick = (e) => {
+            if (!card.el.classList.contains('selectable')) return; // not unlocked yet
+            if (typeof chooseSide === 'function') {
+              chooseSide(card.side);
+              cards.forEach(c => c.el.classList.remove('chosen'));
+              card.el.classList.add('chosen');
+            }
+          };
+
+          // Attached once — gated on the 'selectable' class at click time,
+          // instead of re-adding a fresh listener on every unlock (which
+          // would fire chooseSide() multiple times per click by round 2+).
+          //
+          // The 'selectable' class is applied by updateChoiceAvailability()
+          // in adaptiveTest.js, which only unlocks the cards once BOTH
+          // sides have finished playing. Unlocking used to happen here on
+          // a 600ms timer after a single Play press, which let someone
+          // choose a side they had heard without ever hearing the other.
+          card.el.addEventListener('click', onCardClick);
+        });
+      })();
+    </script>
+  </body>
+</html>

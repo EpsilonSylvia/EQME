@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Admin — EqualizeME</title>
+
+    <script>if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}</script>
+    <link rel="stylesheet" href="css/style.css?v=20261016b">
+
+    <style>
+      .admin-intro {
+        color: var(--text-muted);
+        line-height: 1.6;
+        max-width: 720px;
+        margin: 0 auto 28px;
+        text-align: center;
+      }
+
+      .slot-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        max-width: 860px;
+        margin: 0 auto;
+      }
+
+      .slot {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+
+      .slot-head {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .slot-number {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent-2);
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 3px 11px;
+      }
+
+      .slot-file {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        word-break: break-all;
+      }
+
+      /* A row whose file is missing or whose path is malformed. The test
+         still runs -- audio_samples.php falls back -- but it is not
+         playing what this row says, and that should be visible here. */
+      .slot.broken { border-color: #d9534f; }
+
+      .slot-warning {
+        font-size: 0.82rem;
+        color: #d9534f;
+        margin-bottom: 12px;
+      }
+
+      .slot-fields {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .field label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+      }
+
+      .field input[type="text"] {
+        width: 100%;
+        font-family: inherit;
+        font-size: 0.9rem;
+        padding: 9px 11px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--pill-bg);
+        color: var(--text);
+      }
+
+      .slot-markers-field { margin-bottom: 12px; }
+
+      .markers-row {
+        display: flex;
+        gap: 10px;
+      }
+
+      .markers-row input { flex: 1; }
+
+      .slot-detect {
+        flex: none;
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 600;
+        padding: 9px 16px;
+        border-radius: 9px;
+        cursor: pointer;
+        white-space: nowrap;
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+
+      .slot-detect:hover:not(:disabled) { border-color: var(--accent); }
+      .slot-detect:disabled { opacity: 0.5; cursor: not-allowed; }
+
+      @media (max-width: 620px) {
+        .markers-row { flex-direction: column; }
+      }
+
+      .field-hint {
+        margin: 5px 0 0;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.45;
+      }
+
+      .slot-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .slot-actions button {
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 600;
+        padding: 9px 18px;
+        border-radius: 9px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #161a23;
+      }
+
+      .slot-actions button.secondary {
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+
+      .slot-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+      .slot-status {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        min-height: 18px;
+      }
+
+      .slot-status.ok { color: var(--accent-2); }
+      .slot-status.bad { color: #d9534f; }
+
+      .slot audio { width: 100%; margin-top: 12px; }
+
+      .slot-upload { display: none; }
+
+      /* ── IEM catalogue ────────────────────────────────────────────── */
+
+      .iem-section-title { margin-top: 48px; }
+
+      .iem-search {
+        display: flex;
+        gap: 10px;
+        max-width: 860px;
+        margin: 0 auto 14px;
+      }
+
+      .iem-search input {
+        flex: 1;
+        font-family: inherit;
+        font-size: 0.92rem;
+        padding: 11px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--pill-bg);
+        color: var(--text);
+      }
+
+      .iem-go {
+        flex: none;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 600;
+        padding: 11px 24px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #161a23;
+      }
+
+      .iem-admin-status {
+        max-width: 860px;
+        margin: 0 auto 12px;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        min-height: 18px;
+      }
+
+      .iem-admin-status.bad { color: #d9534f; }
+      .iem-admin-status.ok { color: var(--accent-2); }
+
+      .iem-admin-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 860px;
+        margin: 0 auto;
+      }
+
+      .iem-row {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+
+      .iem-row-head {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+
+      /* Measurements, shown so the person editing a price can see what
+         the acoustics say — and deliberately not inputs. */
+      .iem-measured {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .iem-signature {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--accent-2);
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 2px 10px;
+      }
+
+      .iem-unmeasured {
+        color: #d9534f;
+        font-size: 0.76rem;
+      }
+
+      .iem-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr 110px;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .iem-fields input,
+      .iem-fields select {
+        width: 100%;
+        font-family: inherit;
+        font-size: 0.88rem;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--pill-bg);
+        color: var(--text);
+      }
+
+      .iem-fields label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+      }
+
+      .iem-row-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .iem-save {
+        font-family: inherit;
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 8px 18px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #161a23;
+      }
+
+      .iem-row-status { font-size: 0.8rem; color: var(--text-muted); }
+      .iem-row-status.ok { color: var(--accent-2); }
+      .iem-row-status.bad { color: #d9534f; }
+
+      .iem-pager {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        max-width: 860px;
+        margin: 18px auto 0;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .iem-pager button {
+        font-family: inherit;
+        font-size: 0.84rem;
+        padding: 7px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        background: var(--pill-bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+
+      .iem-pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+      @media (max-width: 620px) {
+        .iem-fields { grid-template-columns: 1fr; }
+      }
+
+      .admin-error {
+        max-width: 860px;
+        margin: 0 auto 20px;
+        color: #d9534f;
+        text-align: center;
+      }
+
+      @media (max-width: 620px) {
+        .slot-fields { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+
+  <!-- data-requires-login gets a signed-out visitor to the login page. It
+       does not check the role: that is done below, against the server,
+       because a page cannot be trusted to police itself. -->
+  <body data-requires-login>
+
+    <nav class="navbar">
+
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="EqualizeME logo" class="logo-light">
+        <img src="images/logo-dark.png" alt="EqualizeME logo" class="logo-dark">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="test.html">Sound Test</a></li>
+        <li class="nav-group">
+          <a href="results.html">Results</a>
+          <ul class="nav-submenu">
+            <li><a href="profile-history.html">Report</a></li>
+          </ul>
+        </li>
+        <li><a href="recommendations.html">Recommendations</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="profile-menu">
+          <button class="profile-avatar" id="profileAvatarBtn"
+            aria-haspopup="true" aria-expanded="false">👤</button>
+          <div class="dropdown" id="profileDropdown">
+            <div class="signed-in" id="nav-signed-in" hidden></div>
+            <a href="profile.html" id="nav-profile">Profile</a>
+            <a href="profile-history.html" id="nav-history" style="display:none;">Report</a>
+            <a href="admin.html" id="nav-admin" style="display:none;">Admin</a>
+            <a href="login.php" id="nav-login">Login</a>
+            <a href="login.php?tab=register" id="nav-register">Register</a>
+            <a href="logout.php" id="nav-logout" class="dropdown-logout"
+              style="display:none;">Logout</a>
+          </div>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="theme-toggle"
+        aria-label="Toggle dark mode">🌙</button>
+
+    </nav>
+
+    <section class="section" id="admin-section" hidden>
+
+      <h1 class="section-title">Listening test songs</h1>
+
+      <p class="admin-intro">
+        Ten slots, one per question. Upload a track and give it a title;
+        leave the section blank when the file is a whole song. Changes take
+        effect on the next test — nobody mid-test is interrupted.
+      </p>
+
+      <div class="admin-error" id="admin-error"></div>
+
+      <div class="slot-list" id="slot-list"></div>
+
+      <h1 class="section-title iem-section-title">IEM catalogue</h1>
+
+      <p class="admin-intro">
+        The measured frequency-response values are shown but not editable —
+        they are imported measurements, and the recommendations rest on
+        them. What you can change here is the commercial detail: how the
+        model is named, what it costs, and where to buy it.
+      </p>
+
+      <form class="iem-search" onsubmit="searchIems(event)">
+        <input type="text" id="iem-query" placeholder="Search by brand or model"
+          autocomplete="off">
+        <button type="submit" class="iem-go">Search</button>
+      </form>
+
+      <div class="iem-admin-status" id="iem-admin-status"></div>
+      <div class="iem-admin-list" id="iem-admin-list"></div>
+      <div class="iem-pager" id="iem-pager"></div>
+
+    </section>
+
+    <script src="js/script.js?v=20261016b"></script>
+    <!-- Loaded before admin.js, which calls autoDetectMarkers(). Optional:
+         admin.js checks the function exists before using it. -->
+    <script src="js/autoMarkers.js?v=20261009a"></script>
+    <script src="js/admin.js?v=20261009a"></script>
+  </body>
+</html>

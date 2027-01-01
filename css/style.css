@@ -1,0 +1,2264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+:root {
+    --bg: #f8fafc;
+    --text: #111827;
+    --text-muted: #64748b;
+    --card-bg: #ffffff;
+    --border: rgba(0, 0, 0, .08);
+    --shadow-color: rgba(0, 0, 0, .08);
+    --accent: #f2a93b;
+    --accent-2: #e08e1f;
+    --pill-bg: #f1f5f9;
+    --pill-bg-hover: #f2a93b;
+    --danger: #ef4444;
+}
+
+[data-theme="dark"] {
+    --bg: #0f172a;
+    --text: #e5e7eb;
+    --text-muted: #94a3b8;
+    --card-bg: #1e293b;
+    --border: rgba(255, 255, 255, .08);
+    --shadow-color: rgba(0, 0, 0, .35);
+    --accent: #f2a93b;
+    --accent-2: #f7c369;
+    --pill-bg: #273449;
+    --pill-bg-hover: #f2a93b;
+    --danger: #f87171;
+}
+
+html {
+    background: var(--bg);
+}
+
+body {
+
+    background: var(--bg);
+    color: var(--text);
+    transition: background .25s ease, color .25s ease;
+
+}
+
+
+
+.navbar {
+    width: 90%;
+    margin: 20px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 35px;
+    background: var(--card-bg);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transition: background .25s ease;
+    position: relative;
+}
+
+
+.logo {
+
+    display: flex;
+    align-items: center;
+
+}
+
+
+.logo-light,
+.logo-dark {
+
+    height: 42px;
+    width: auto;
+    display: block;
+
+}
+
+.logo-dark {
+    display: none;
+}
+
+[data-theme="dark"] .logo-light {
+    display: none;
+}
+
+[data-theme="dark"] .logo-dark {
+    display: block;
+}
+
+
+.nav-links {
+
+    display: flex;
+    gap: 30px;
+    align-items: center;
+
+    list-style: none;
+
+}
+
+
+.nav-links a {
+
+    text-decoration: none;
+
+    color: var(--text-muted);
+
+    font-weight: 500;
+
+}
+
+
+.nav-links a:hover {
+
+    color: var(--accent);
+
+}
+
+
+/* --- Profile menu, top right --- */
+
+.nav-right {
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+}
+
+
+.profile-menu {
+
+    position: relative;
+
+}
+
+
+.profile-avatar {
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    border: none;
+    padding: 0;
+
+    background: var(--pill-bg);
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    transition: box-shadow .15s ease;
+
+}
+
+
+.profile-avatar:hover,
+.profile-avatar[aria-expanded="true"] {
+
+    box-shadow: 0 0 0 3px var(--accent);
+
+}
+
+
+/* ── Scope: all tests, or the most recent one ──────────────────────────
+   Placed above the results it governs, so nobody reads a conclusion and
+   only afterwards discovers which tests it came from. */
+.scope-bar {
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto 28px;
+    padding: 14px 18px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+}
+
+
+.scope-label {
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+
+}
+
+
+.scope-toggle {
+
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+}
+
+
+.scope-btn {
+
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-muted);
+
+}
+
+
+.scope-btn.is-on {
+
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #161a23;
+
+}
+
+
+.scope-note {
+
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    flex: 1;
+    min-width: 180px;
+
+}
+
+
+/* ── Past tests ────────────────────────────────────────────────────── */
+
+/* A link now, not a div: each row opens that sitting on session.html.
+   The reset is because an anchor brings its own colour and underline, and
+   this one is a card rather than a piece of running text. */
+.hist-row {
+
+    display: grid;
+    grid-template-columns: 180px 1fr auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 8px;
+
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+
+}
+
+.hist-row:hover,
+.hist-row:focus-visible {
+    border-color: var(--accent);
+    transform: translateX(2px);
+}
+
+/* The chevron that says the row goes somewhere. Hidden from screen
+   readers -- the link text already says what it is. */
+.hist-open {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.hist-row:hover .hist-open { color: var(--accent); }
+
+/* Through to the full Report page from the summary on results and
+   recommendations. */
+.history-more {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-2);
+    text-decoration: none;
+}
+
+.history-more:hover { text-decoration: underline; }
+
+/* The date on the History page opens that sitting. */
+.history-open {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-open:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+/* When a single past test was taken, on session.html. */
+.session-when {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin: -10px 0 26px;
+}
+
+
+.hist-date { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+
+
+.hist-latest {
+
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #161a23;
+    background: var(--accent);
+    border-radius: 20px;
+    padding: 2px 9px;
+
+}
+
+
+.hist-bands { display: flex; gap: 22px; flex-wrap: wrap; }
+
+
+.hist-band { display: flex; flex-direction: column; }
+
+
+.hist-band-name {
+
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+
+}
+
+
+/* Tabular figures so the dB values line up column-wise down the list and
+   can be compared at a glance, which is the whole point of showing the
+   history as rows. */
+.hist-band-value {
+
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+.hist-confidence { font-size: 0.8rem; color: var(--text-muted); }
+
+
+@media (max-width: 680px) {
+    .hist-row { grid-template-columns: 1fr; gap: 10px; }
+}
+
+
+/* ── The buttons that end a results page ───────────────────────────── */
+
+.results-actions {
+
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 36px auto 0;
+
+}
+
+
+.results-cta,
+.results-secondary {
+
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+
+}
+
+
+.results-cta {
+
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #161a23;
+
+}
+
+
+.results-secondary {
+
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+
+}
+
+
+/* Signed in: the avatar carries the person's initial instead of the
+   generic figure, so whose account this is can be seen without opening
+   anything. Several people share machines on this project, and answering
+   a listening test on somebody else's account silently measures the wrong
+   person -- the answers are valid, they are just attributed to the wrong
+   ears. */
+.profile-avatar.is-signed-in {
+
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #161a23;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1;
+
+}
+
+
+/* The name and address, at the top of the dropdown where there is room
+   for them. */
+.signed-in {
+
+    padding: 10px 14px 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+    cursor: default;
+
+}
+
+
+.signed-in-label {
+
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+
+}
+
+
+.signed-in-name {
+
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+
+}
+
+
+/* Long addresses are common and the dropdown is narrow, so this
+   truncates rather than stretching the menu to fit. */
+.signed-in-email {
+
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 200px;
+
+}
+
+
+.profile-avatar img {
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+}
+
+
+.dropdown {
+
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    min-width: 190px;
+
+    background: var(--card-bg);
+
+    border-radius: 16px;
+
+    box-shadow: 0 15px 35px var(--shadow-color);
+
+    padding: 8px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    opacity: 0;
+    transform: translateY(-8px) scale(.97);
+    pointer-events: none;
+
+    transition: opacity .18s ease, transform .18s ease;
+
+    z-index: 50;
+
+}
+
+
+.dropdown.open {
+
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+
+}
+
+
+.dropdown a,
+.dropdown button {
+
+    display: block;
+
+    width: 100%;
+
+    text-align: left;
+
+    padding: 10px 14px;
+
+    border-radius: 10px;
+
+    border: none;
+    background: none;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 500;
+    font-family: inherit;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: background .15s ease;
+
+}
+
+
+.dropdown a:hover,
+.dropdown button:hover {
+
+    background: var(--pill-bg);
+
+}
+
+
+.dropdown-logout {
+
+    color: #ef4444 !important;
+
+}
+
+
+/* --- Floating dark mode toggle --- */
+
+.theme-toggle {
+
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+
+    width: 54px;
+    height: 54px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    background: var(--card-bg);
+
+    box-shadow: 0 10px 30px var(--shadow-color);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    z-index: 100;
+
+    transition: transform .15s ease, background .25s ease;
+
+}
+
+
+.theme-toggle:hover {
+
+    transform: scale(1.08);
+
+}
+
+
+.theme-toggle:active {
+
+    transform: scale(.94);
+
+}
+
+
+
+.hero {
+
+    min-height: 80vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 80px;
+
+    padding: 80px;
+
+}
+
+
+.hero-text {
+
+    width: 500px;
+
+}
+
+
+.hero-text h1 {
+
+    font-size: 60px;
+
+    line-height: 1.1;
+
+}
+
+
+.hero-text p {
+
+    margin-top: 20px;
+
+    color: var(--text-muted);
+
+    font-size: 20px;
+
+}
+
+
+
+
+.hero-card {
+
+    width: 350px;
+
+    padding: 45px;
+
+    background: var(--card-bg);
+
+    border-radius: 35px;
+
+    box-shadow:
+        0 20px 50px var(--shadow-color);
+
+    transition: background .25s ease;
+
+}
+
+
+
+
+
+.btn {
+
+    display: inline-block;
+
+    margin-top: 30px;
+
+    padding: 15px 35px;
+
+
+    background:
+        linear-gradient(135deg,
+            var(--accent),
+            var(--accent-2));
+
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 20px;
+
+}
+
+
+
+
+
+.section {
+
+    padding: 80px 10%;
+
+    text-align: center;
+
+}
+
+
+.section-title {
+
+    font-size: 40px;
+
+    margin-bottom: 50px;
+
+}
+
+
+
+
+
+.card-container {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 30px;
+
+}
+
+
+.card {
+
+    background: var(--card-bg);
+
+    width: 300px;
+
+    padding: 35px;
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 15px 35px var(--shadow-color);
+
+
+    transition: .3s;
+
+}
+
+
+.card:hover {
+
+    transform: translateY(-8px);
+
+}
+
+
+/* Two per row rather than three. Each card now carries a comparison
+   chart with a legend and axis labels, which needs real width to stay
+   readable — at three across the plot was too cramped to read. Drops to
+   one per row on narrow screens for the same reason. */
+.iem-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 30px;
+
+}
+
+
+@media (max-width: 900px) {
+
+    .iem-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+.iem-card {
+
+    background: var(--card-bg);
+
+    padding: 35px;
+
+    border-radius: 30px;
+
+
+    box-shadow:
+        0 15px 35px var(--shadow-color);
+
+}
+
+
+.iem-card-img {
+
+    display: block;
+    width: 100%;
+    height: 90px;
+    object-fit: contain;
+    background: var(--pill-bg);
+    border-radius: 14px;
+    margin: 0 auto 16px;
+    padding: 8px;
+
+}
+
+
+.iem-card h3 {
+
+    color: var(--accent);
+
+}
+
+
+/* Measured frequency-response chart + the plain-language description
+   generated from it. Hidden until a curve actually loads, so IEMs
+   without an imported measurement show no empty gap. */
+.iem-curve-wrap {
+
+    margin: 18px 0;
+    padding: 14px;
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+}
+
+
+.iem-curve-wrap[hidden] {
+
+    display: none;
+
+}
+
+
+.iem-curve-chart {
+
+    width: 100% !important;
+    height: 260px !important;
+
+}
+
+
+/* Per-band agreement bars, between the price and the chart. */
+.band-name {
+
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: left;
+
+}
+
+
+.band-bar {
+
+    display: block;
+    height: 7px;
+    border-radius: 4px;
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+
+}
+
+
+.band-fill {
+
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+
+}
+
+
+.band-pct {
+
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    text-align: right;
+
+}
+
+
+/* The written interpretation — what the bars above mean in words.
+   Boxed rather than left as loose text so it reads as a conclusion drawn
+   from the figures beside it, not as more marketing copy. */
+.iem-interpretation {
+
+    margin: 14px 0 4px;
+    padding: 12px 14px;
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: left;
+
+}
+
+
+.interp-summary {
+
+    margin: 0 0 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text);
+
+}
+
+
+.interp-bands {
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+}
+
+
+.interp-line {
+
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    padding-left: 11px;
+    border-left: 3px solid var(--border);
+
+}
+
+
+/* Colour carries the same judgement as the words, for anyone scanning
+   rather than reading. It is never the only signal — the sentence says
+   it too — so a reader who cannot distinguish these loses nothing. */
+.interp-line.interp-on_target { border-left-color: var(--accent-2); }
+.interp-line.interp-close { border-left-color: var(--accent); }
+.interp-line.interp-off { border-left-color: var(--border); }
+
+.interp-line.interp-far {
+
+    border-left-color: var(--text-muted);
+    opacity: 0.85;
+
+}
+
+
+.iem-description {
+
+    margin: 10px 0 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+
+}
+
+
+/* The original USD figure, shown quieter than the peso conversion it
+   sits beside — it's reference information, not the headline. */
+.price-usd {
+
+    font-size: 0.82em;
+    font-weight: normal;
+    color: var(--text-muted);
+
+}
+
+
+/* Buy / search links. Every card gets at least the Shopee search, so
+   this row is always present and shouldn't look like an afterthought. */
+.iem-links {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 14px;
+
+}
+
+
+.iem-links a {
+
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    color: var(--accent-2);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+
+}
+
+
+.iem-links a:hover {
+
+    border-color: var(--accent);
+    background: var(--pill-bg-hover);
+
+}
+
+
+.iem-card .price {
+
+    margin-top: 10px;
+    font-weight: 600;
+
+}
+
+
+
+
+.profile-card {
+
+    width: 400px;
+
+    margin: auto;
+
+    background: var(--card-bg);
+
+    padding: 40px;
+
+    border-radius: 35px;
+
+    box-shadow:
+        0 15px 40px var(--shadow-color);
+
+}
+
+
+.profile-image {
+
+    width: 120px;
+
+    height: 120px;
+
+    background: var(--pill-bg);
+
+    border-radius: 50%;
+
+    margin: auto auto 20px;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 42px;
+
+}
+
+
+.profile-image img {
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+}
+
+
+/* Preferred tuning, as three figures rather than one sentence.
+   The three bands are the whole profile, so giving each a column lets
+   them be compared at a glance instead of read out of prose. */
+.tuning-label {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.tuning-stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 12px;
+}
+
+.tuning-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tuning-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    /* Tabular figures, so +1.1 and -12.4 take the same width and the
+       three columns stay aligned as the numbers change. */
+    font-variant-numeric: tabular-nums;
+}
+
+.tuning-key {
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.tuning-note {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* A failure says so, rather than leaving three dashes sitting there
+   looking like a real reading. */
+.tuning-note.error {
+    color: var(--danger);
+}
+
+
+.profile-card p {
+
+    margin-top: 10px;
+    color: var(--text-muted);
+
+}
+
+
+.profile-card p span {
+
+    color: var(--text);
+    font-weight: 600;
+
+}
+
+
+
+
+
+
+
+.settings-box {
+
+    width: 500px;
+
+    margin: auto;
+
+    background: var(--card-bg);
+
+    padding: 40px;
+
+    border-radius: 35px;
+
+    box-shadow:
+        0 15px 40px var(--shadow-color);
+
+}
+
+
+.setting {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 20px 0;
+
+}
+
+
+footer {
+
+    margin-top: 60px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    background: var(--card-bg);
+
+    color: var(--text-muted);
+
+}
+
+
+/* ---------------------------------------------------------------
+   Auth page (login / register) — uses the same theme variables as
+   the rest of the site so it never looks like a bolted-on page.
+--------------------------------------------------------------- */
+
+.auth-wrap {
+
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 0 20px;
+
+}
+
+.auth-panel {
+
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px 36px 44px;
+    box-shadow: 0 20px 50px -20px var(--shadow-color);
+
+}
+
+.auth-tabs {
+
+    display: flex;
+    background: var(--pill-bg);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 28px;
+
+}
+
+.auth-tab {
+
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    border: none;
+    background: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    cursor: pointer;
+
+}
+
+.auth-tab.active {
+
+    background: var(--card-bg);
+    color: var(--text);
+    box-shadow: 0 4px 12px var(--shadow-color);
+
+}
+
+.auth-form {
+
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+
+}
+
+.auth-form.active {
+
+    display: flex;
+
+}
+
+.auth-form label {
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 12px 0 6px;
+
+}
+
+.auth-form input {
+
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--pill-bg);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: inherit;
+
+}
+
+.auth-form input:focus {
+
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+
+}
+
+.auth-submit {
+
+    margin-top: 24px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #161a23;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+
+}
+
+.auth-submit:disabled {
+
+    opacity: 0.6;
+    cursor: not-allowed;
+
+}
+
+.auth-status {
+
+    margin-top: 16px;
+    font-size: 0.85rem;
+    text-align: center;
+    min-height: 18px;
+
+}
+
+.auth-status.error {
+    color: var(--danger);
+}
+
+.auth-status.success {
+    color: var(--accent);
+}
+
+.auth-hint {
+
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 8px;
+
+}
+
+/* Without this the browser's own link colours apply — purple and blue,
+   underlined, on a dark card. Every link on the sign-in page lives in an
+   .auth-hint, so one rule covers all of them. */
+
+.auth-hint a {
+
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+
+}
+
+.auth-hint a:hover,
+.auth-hint a:focus-visible {
+
+    text-decoration: underline;
+
+}
+
+
+@media(max-width:900px) {
+
+
+    .hero {
+
+        flex-direction: column;
+
+        padding: 40px;
+
+    }
+
+
+    .hero-text {
+
+        width: 100%;
+
+    }
+
+
+    .hero-text h1 {
+
+        font-size: 40px;
+
+    }
+
+
+
+    .card-container {
+
+        flex-direction: column;
+
+        align-items: center;
+
+    }
+
+
+
+    .iem-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: 20px;
+
+    }
+
+    .theme-toggle {
+
+        bottom: 18px;
+        right: 18px;
+
+    }
+
+
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   RESULTS PAGE — preference profile, target, analysis, hearing
+   ══════════════════════════════════════════════════════════════════ */
+
+.result-block {
+    max-width: 1000px;
+    margin: 0 auto 56px;
+    text-align: left;
+}
+
+.result-heading {
+    font-size: 26px;
+    margin: 0 0 6px;
+}
+
+.result-sub {
+    color: var(--text-muted);
+    margin: 0 0 22px;
+    max-width: 70ch;
+}
+
+/* ── 1. Preference Profile ─────────────────────────────────────── */
+
+.band-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.band-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 25px var(--shadow-color);
+    /* The left edge carries the direction, so the level is readable at a
+       glance without relying on the colour alone. */
+    border-left: 5px solid var(--border);
+}
+
+.band-card-name {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.band-card-level {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.band-card-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.band-card-range {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* The sentence that used to be a whole separate "Audio Analysis" block.
+   Inside the card now, under a rule, because it explains the figure above
+   it and that is where someone reading the figure is looking. */
+.band-card-note {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+/* Direction only — never a judgement. Green is not "good" here and red is
+   not "bad"; they are simply two ends of one axis. Blue-vs-amber keeps
+   that neutral and stays distinguishable for red-green colour blindness. */
+.band-card.tone-up-strong  { border-left-color: #d97706; }
+.band-card.tone-up         { border-left-color: #ea9a3e; }
+.band-card.tone-up-slight  { border-left-color: #f0bd7c; }
+.band-card.tone-neutral    { border-left-color: var(--text-muted); }
+.band-card.tone-down-slight{ border-left-color: #9dbbe6; }
+.band-card.tone-down       { border-left-color: #5b8def; }
+.band-card.tone-down-strong{ border-left-color: #3567c9; }
+
+/* ── 2. Preference Target ──────────────────────────────────────── */
+
+.target-chart-wrap {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 10px 25px var(--shadow-color);
+    height: 320px;
+}
+
+/* The tips beyond the first two. A plain disclosure, so it works without
+   script and announces itself to a screen reader as expandable. */
+.hearing-more {
+    /* Clear of the two tips above it. At 4px it sat closer to the last
+       tip than the tips sat to each other, so it read as a line that had
+       come loose from the list rather than a control under it. */
+    margin: 20px 0 0;
+
+    /* Lined up with the tip text rather than the bullets, so the column
+       of text stays straight whether this is open or shut. */
+    padding-left: 18px;
+}
+
+/* Open, the extra tips need the same gap from the summary that the first
+   two have from the intro -- otherwise expanding it looks like the text
+   jumped rather than unfolded. */
+.hearing-more > .hearing-tips {
+    margin-top: 14px;
+    padding-left: 0;
+}
+
+.hearing-more > summary {
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-2);
+    list-style: none;
+}
+
+.hearing-more > summary::-webkit-details-marker { display: none; }
+
+.hearing-more > summary::before {
+    content: "+ ";
+    font-weight: 700;
+}
+
+.hearing-more[open] > summary::before { content: "\2212 "; }
+
+.hearing-more > summary:hover { text-decoration: underline; }
+
+/* ── 3. Hearing Preservation ───────────────────────────────────── */
+
+/* Set apart from the results above on purpose. This is guidance, not a
+   finding about the listener, and it should not read as one. */
+.hearing-section {
+    padding: 0 10% 80px;
+    text-align: left;
+}
+
+.hearing-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--pill-bg);
+    border-radius: 24px;
+    padding: 34px 38px;
+    border-top: 4px solid var(--accent);
+}
+
+.hearing-title {
+    font-size: 24px;
+    margin: 0 0 6px;
+}
+
+.hearing-intro {
+    color: var(--text-muted);
+    margin: 0 0 24px;
+    max-width: 70ch;
+}
+
+.hearing-note {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+}
+
+.hearing-note h3 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+}
+
+.hearing-note p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.65;
+    max-width: 75ch;
+}
+
+.hearing-tips {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0;
+    display: grid;
+    gap: 12px;
+}
+
+.hearing-tips li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.6;
+}
+
+.hearing-tips li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.hearing-tips span { color: var(--text-muted); }
+
+.hearing-standard {
+    margin: 24px 0 0;
+    padding: 14px 16px;
+    background: var(--card-bg);
+    border-radius: 14px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.hearing-disclaimer {
+    margin: 14px 0 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    opacity: .85;
+}
+
+@media (max-width: 700px) {
+    .result-block { margin-bottom: 40px; }
+    .target-chart-wrap { height: 260px; padding: 14px; }
+    .hearing-inner { padding: 24px 20px; }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   TWO-FACTOR — the Settings block
+   ══════════════════════════════════════════════════════════════════ */
+
+.tfa-box { margin-top: 24px; text-align: left; }
+
+.tfa-state {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--pill-bg);
+    color: var(--text-muted);
+}
+
+.tfa-state.on {
+    background: #e6f0e9;
+    color: #2f7a55;
+}
+
+[data-theme="dark"] .tfa-state.on { background: #1e3d2c; color: #6ee7a8; }
+
+.tfa-note {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: -4px 0 16px;
+    max-width: 60ch;
+}
+
+.tfa-action { width: auto; padding-left: 28px; padding-right: 28px; }
+
+#tfa-disable-form { margin-top: 8px; }
+
+#tfa-disable-form label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+}
+
+#tfa-disable-form input {
+    width: 100%;
+    max-width: 320px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.tfa-cancel {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    margin-left: 12px;
+}
+
+.tfa-cancel:hover { color: var(--text); }
+
+.tfa-status {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    min-height: 1.2em;
+}
+
+.tfa-status.error { color: var(--danger); }
+.tfa-status.success { color: #2f7a55; }
+
+[data-theme="dark"] .tfa-status.success { color: #6ee7a8; }
+
+
+/* ══════════════════════════════════════════════════════════════════
+   CONSENT + APPARATUS — the step before the listening test
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Scrollable rather than endless. Terms long enough to fill a screen
+   push the Continue button out of sight, and a button nobody can find
+   reads as a broken page rather than as something still to be read. */
+.consent-box {
+    max-height: 260px;
+    overflow-y: auto;
+    text-align: left;
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 18px 0 16px;
+}
+
+.consent-box p {
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+}
+
+.consent-box p:last-child { margin-bottom: 0; }
+
+.consent-box strong { color: var(--text); }
+
+.consent-agree {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 22px;
+    cursor: pointer;
+    font-size: 0.92rem;
+}
+
+.consent-agree input { width: 17px; height: 17px; cursor: pointer; }
+
+#consent-apparatus { margin-top: 8px; text-align: left; }
+
+#apparatus-options {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 20px;
+}
+
+#consent-error {
+    color: var(--danger);
+    font-size: 0.9rem;
+    min-height: 1.2em;
+    margin-bottom: 10px;
+}
+
+
+/* ── editing the display name, on the profile card ─────────────── */
+
+.name-edit { margin-top: 6px; }
+
+.name-edit-btn {
+    background: none;
+    border: none;
+    color: var(--accent-2);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.name-edit-btn:hover { background: var(--pill-bg); }
+
+#name-edit-form[hidden] { display: none; }
+
+#name-input {
+    width: 100%;
+    max-width: 260px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--pill-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+#name-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.name-edit-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.name-save, .name-cancel {
+    padding: 7px 18px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+}
+
+.name-save {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-color: transparent;
+    color: #161a23;
+}
+
+.name-save:disabled { opacity: .6; cursor: not-allowed; }
+
+.name-cancel { background: var(--pill-bg); color: var(--text); }
+
+.name-status {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    min-height: 1.1em;
+}
+
+.name-status.error { color: var(--danger); }
+
+/* Visually hidden but still read aloud — the input needs a label even
+   though the surrounding text makes its purpose obvious on screen. */
+.sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ───────────────────── Results / Report nav group ─────────────────────── */
+
+/* Results and the report now sit under one heading. Hovering Results opens
+   the submenu; the group keeps :hover and :focus-within so it also opens
+   from the keyboard, which a hover-only menu would lock out entirely. */
+
+.nav-group {
+    position: relative;
+}
+
+.nav-submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    /* No gap between the parent and the panel. A few pixels of dead space
+       here is the classic reason a hover menu closes while you are moving
+       towards it. */
+    margin: 0;
+    padding: 8px 0;
+
+    min-width: 180px;
+    list-style: none;
+
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--border, #d8dde6);
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity .14s ease, transform .14s ease, visibility .14s;
+
+    z-index: 60;
+}
+
+.nav-group:hover > .nav-submenu,
+.nav-group:focus-within > .nav-submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-submenu li {
+    list-style: none;
+}
+
+.nav-submenu a {
+    display: block;
+    padding: 9px 18px;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.nav-submenu a:hover {
+    background: var(--pill-bg, #f1f4f9);
+    color: var(--accent);
+}
+
+/* A caret so it reads as a menu rather than a plain link. */
+.nav-group > a::after {
+    content: " \25BE";
+    font-size: 0.8em;
+    opacity: 0.65;
+}
+
+/* ───────────────────── top recommendation ─────────────────────────────── */
+
+/* The best match takes the full width of the grid and a green frame; the
+   other four sit below it in the normal two-column layout and are reached
+   by scrolling. Five identical cards make the reader do the ranking the
+   system has already done. */
+
+.iem-card-top {
+    grid-column: 1 / -1;
+
+    position: relative;
+
+    border: 2px solid var(--match-good, #2e9e5b);
+    box-shadow: 0 8px 26px rgba(46, 158, 91, 0.18);
+}
+
+/* Roomier than the others, since it has the width to use. Collapses back
+   to a single column on narrow screens, where side by side would squeeze
+   both halves. */
+@media (min-width: 760px) {
+
+    .iem-card-top {
+        display: grid;
+        grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+        grid-column-gap: 32px;
+        align-items: start;
+    }
+
+    .iem-card-top .iem-card-img {
+        grid-row: 1 / span 20;
+        align-self: center;
+        max-height: 300px;
+    }
+
+}
+
+.iem-top-badge {
+    display: inline-block;
+    margin-bottom: 10px;
+
+    padding: 4px 12px;
+    border-radius: 999px;
+
+    background: var(--match-good, #2e9e5b);
+    color: #fff;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+@media (min-width: 760px) {
+    .iem-top-badge {
+        grid-column: 2;
+    }
+}
+
+.iem-card-top h3 {
+    font-size: 1.35rem;
+}
+
+/* ───────────────────── report page: trend read ────────────────────────── */
+
+.report-trend {
+    margin: 0 0 34px;
+    padding: 26px 28px;
+
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--border, #d8dde6);
+    border-radius: 14px;
+}
+
+.report-trend-title {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+}
+
+.report-trend-summary {
+    margin: 0 0 20px;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.report-trend-bands {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 820px) {
+    .report-trend-bands {
+        grid-template-columns: 1fr;
+    }
+}
+
+.report-band {
+    padding: 15px 17px;
+    border-radius: 11px;
+    border: 1px solid var(--border, #d8dde6);
+
+    /* The tone-* classes already carry the colour on the results page, so
+       only the accent edge is set here and the palette stays in one place. */
+    border-left-width: 4px;
+}
+
+.report-band-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.report-band-name {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.report-band-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.report-band-level {
+    margin-top: 2px;
+    font-weight: 600;
+}
+
+.report-band-range {
+    margin-left: 6px;
+    font-weight: 400;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.report-band-note {
+    margin: 10px 0 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+/* ───────────────────── second assessment ──────────────────────────────── */
+
+#second-assessment {
+    margin: 30px 0 34px;
+    padding: 24px 26px;
+
+    background: var(--pill-bg, #f1f4f9);
+    border: 1px solid var(--border, #d8dde6);
+    border-radius: 14px;
+}
+
+.sa-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 18px 0 14px;
+}
+
+.sa-option {
+    padding: 18px 10px;
+
+    background: var(--card-bg, #fff);
+    border: 2px solid var(--border, #d8dde6);
+    border-radius: 12px;
+
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: border-color .15s ease, background .15s ease;
+}
+
+.sa-option:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+/* Both versions look identical until one is selected. Nothing on screen
+   hints which is the measured one and which is the adjustment -- that
+   mapping only exists on the server. */
+.sa-option.chosen {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #161a23;
+}
+
+.sa-option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.sa-hint {
+    margin: 0 0 16px;
+}
+
+.sa-confirm {
+    display: flex;
+    justify-content: center;
+}
+
+.sa-result {
+    margin: 14px 0 0;
+    text-align: center;
+    font-weight: 600;
+    color: var(--accent-2, #2e9e5b);
+}
+
+
+/* ── "Try it without an account" ─────────────────────────────────────── */
+/* Sits under both auth forms and belongs to neither, so it is separated
+   by a rule rather than styled as a third form control. Deliberately
+   quieter than .auth-submit: signing in is still the main path. */
+
+.auth-guest {
+
+    margin-top: 22px;
+    text-align: center;
+
+}
+
+.auth-guest-rule {
+
+    display: block;
+    position: relative;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+
+}
+
+.auth-guest-rule::before,
+.auth-guest-rule::after {
+
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: calc(50% - 22px);
+    height: 1px;
+    background: var(--border, rgba(255, 255, 255, 0.12));
+
+}
+
+.auth-guest-rule::before { left: 0; }
+.auth-guest-rule::after { right: 0; }
+
+.auth-guest-btn {
+
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+
+}
+
+.auth-guest-btn:hover {
+
+    background: rgba(240, 173, 78, 0.10);
+
+}
+
+.auth-guest-btn:disabled {
+
+    opacity: 0.6;
+    cursor: default;
+
+}
+
+.auth-guest-note {
+
+    margin-top: 10px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+
+}

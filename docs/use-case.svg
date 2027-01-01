@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1120" width="1560" height="1120" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7"
+    markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#4a5261"/>
+  </marker>
+  <style>
+    .uc    { fill:#8dc63f; stroke:#6f9e32; stroke-width:1.5; }
+    .uct   { fill:#1f2a44; font-size:15px; font-weight:600; text-anchor:middle; }
+    .assoc { stroke:#3f4756; stroke-width:1.6; fill:none; }
+    .rel   { stroke:#4a5261; stroke-width:1.4; fill:none; stroke-dasharray:7 5; }
+    .relt  { fill:#3f4756; font-size:12.5px; font-style:italic; text-anchor:middle; }
+    .relbg { fill:#ffffff; }
+    .actor { stroke:#1f2a44; stroke-width:2.2; fill:none; }
+    .actort{ fill:#1f2a44; font-size:15px; font-weight:700; text-anchor:middle; }
+    .bound { fill:none; stroke:#1f2a44; stroke-width:2; }
+    .boundt{ fill:#1f2a44; font-size:15px; font-weight:700; text-anchor:middle; }
+    .cap   { fill:#1f2a44; font-size:17px; font-style:italic; text-anchor:middle; }
+  </style>
+</defs>
+<rect width="1560" height="1120" fill="#ffffff"/>
+<rect class="bound" x="560" y="95" width="400" height="950"/>
+<text class="boundt" x="760.0" y="81">EqualizeME</text>
+<line class="assoc" x1="95" y1="560" x2="705.9" y2="183.4"/>
+<line class="assoc" x1="95" y1="560" x2="688.6" y2="332.4"/>
+<line class="assoc" x1="95" y1="560" x2="667.0" y2="482.6"/>
+<line class="assoc" x1="95" y1="560" x2="666.0" y2="628.7"/>
+<line class="assoc" x1="1465" y1="200" x2="852.1" y2="291.3"/>
+<line class="assoc" x1="1465" y1="200" x2="801.8" y2="773.8"/>
+<line class="assoc" x1="1465" y1="200" x2="794.1" y2="937.5"/>
+<line class="rel" x1="347.0" y1="125.7" x2="663.0" y2="144.3" marker-end="url(#arrow)"/>
+<line class="rel" x1="345.3" y1="264.3" x2="664.7" y2="295.7" marker-end="url(#arrow)"/>
+<line class="rel" x1="341.5" y1="370.7" x2="668.5" y2="319.3" marker-end="url(#arrow)"/>
+<line class="rel" x1="317.4" y1="660.9" x2="692.6" y2="499.1" marker-end="url(#arrow)"/>
+<line class="rel" x1="250.0" y1="800.0" x2="250.0" y2="730.0" marker-end="url(#arrow)"/>
+<line class="rel" x1="300.6" y1="950.8" x2="709.4" y2="674.2" marker-end="url(#arrow)"/>
+<line class="rel" x1="1224.4" y1="599.7" x2="825.6" y2="780.3" marker-end="url(#arrow)"/>
+<line class="rel" x1="1201.0" y1="726.8" x2="849.0" y2="793.2" marker-end="url(#arrow)"/>
+<line class="rel" x1="1193.6" y1="842.7" x2="856.4" y2="817.3" marker-end="url(#arrow)"/>
+<line class="rel" x1="1192.2" y1="987.2" x2="857.8" y2="977.8" marker-end="url(#arrow)"/>
+<ellipse class="uc" cx="760" cy="150" rx="98" ry="40"/>
+<text class="uct" x="760" y="155">Register</text>
+<ellipse class="uc" cx="760" cy="305" rx="98" ry="40"/>
+<text class="uct" x="760" y="310">Log In</text>
+<ellipse class="uc" cx="760" cy="470" rx="98" ry="40"/>
+<text class="uct" x="760" y="466">Take Listening</text>
+<text class="uct" x="760" y="484">Test</text>
+<ellipse class="uc" cx="760" cy="640" rx="98" ry="40"/>
+<text class="uct" x="760" y="636">View</text>
+<text class="uct" x="760" y="654">Recommendations</text>
+<ellipse class="uc" cx="760" cy="810" rx="98" ry="40"/>
+<text class="uct" x="760" y="806">Manage Test</text>
+<text class="uct" x="760" y="824">Songs</text>
+<ellipse class="uc" cx="760" cy="975" rx="98" ry="40"/>
+<text class="uct" x="760" y="971">Manage IEM</text>
+<text class="uct" x="760" y="989">Catalogue</text>
+<ellipse class="uc" cx="250" cy="120" rx="98" ry="40"/>
+<text class="uct" x="250" y="125">Verify Email</text>
+<ellipse class="uc" cx="250" cy="255" rx="98" ry="40"/>
+<text class="uct" x="250" y="251">Reset</text>
+<text class="uct" x="250" y="269">Password</text>
+<ellipse class="uc" cx="250" cy="385" rx="98" ry="40"/>
+<text class="uct" x="250" y="381">Verify Two-</text>
+<text class="uct" x="250" y="399">Factor Code</text>
+<ellipse class="uc" cx="250" cy="690" rx="98" ry="40"/>
+<text class="uct" x="250" y="686">Answer Pre-</text>
+<text class="uct" x="250" y="704">Assessment</text>
+<ellipse class="uc" cx="250" cy="840" rx="98" ry="40"/>
+<text class="uct" x="250" y="836">Hear Genre</text>
+<text class="uct" x="250" y="854">Preview</text>
+<ellipse class="uc" cx="250" cy="985" rx="98" ry="40"/>
+<text class="uct" x="250" y="981">Hear Profile on</text>
+<text class="uct" x="250" y="999">Own Song</text>
+<ellipse class="uc" cx="1290" cy="570" rx="98" ry="40"/>
+<text class="uct" x="1290" y="566">Upload Audio</text>
+<text class="uct" x="1290" y="584">or Video</text>
+<ellipse class="uc" cx="1290" cy="710" rx="98" ry="40"/>
+<text class="uct" x="1290" y="706">Import from</text>
+<text class="uct" x="1290" y="724">Link</text>
+<ellipse class="uc" cx="1290" cy="850" rx="98" ry="40"/>
+<text class="uct" x="1290" y="846">Detect</text>
+<text class="uct" x="1290" y="864">Sections</text>
+<ellipse class="uc" cx="1290" cy="990" rx="98" ry="40"/>
+<text class="uct" x="1290" y="986">Edit IEM</text>
+<text class="uct" x="1290" y="1004">Details</text>
+<g transform="rotate(3.4 479.7 133.5)"><rect class="relbg" x="455.4" y="117.5" width="48.6" height="15" rx="2"/><text class="relt" x="479.7" y="133.5" dy="-4">&lt;&lt;extend&gt;&gt;</text></g>
+<g transform="rotate(5.6 479.4 277.5)"><rect class="relbg" x="455.1" y="261.5" width="48.6" height="15" rx="2"/><text class="relt" x="479.4" y="277.5" dy="-4">&lt;&lt;extend&gt;&gt;</text></g>
+<g transform="rotate(-8.9 478.8 349.1)"><rect class="relbg" x="454.5" y="333.1" width="48.6" height="15" rx="2"/><text class="relt" x="478.8" y="349.1" dy="-4">&lt;&lt;extend&gt;&gt;</text></g>
+<g transform="rotate(-23.3 475.0 593.0)"><rect class="relbg" x="447.4" y="577.0" width="55.2" height="15" rx="2"/><text class="relt" x="475.0" y="593.0" dy="-4">&lt;&lt;include&gt;&gt;</text></g>
+<g transform="rotate(-90.0 250.0 770.6)"><rect class="relbg" x="225.7" y="754.6" width="48.6" height="15" rx="2"/><text class="relt" x="250.0" y="770.6" dy="-4">&lt;&lt;extend&gt;&gt;</text></g>
+<g transform="rotate(-34.1 472.3 834.6)"><rect class="relbg" x="448.0" y="818.6" width="48.6" height="15" rx="2"/><text class="relt" x="472.3" y="834.6" dy="-4">&lt;&lt;extend&gt;&gt;</text></g>
+<g transform="rotate(-24.4 1056.9 675.6)"><rect class="relbg" x="1032.6" y="659.6" width="48.6" height="15" rx="2"/><text class="relt" x="1056.9" y="675.6" dy="-4">&lt;&lt;extend&gt;&gt;</text></g>
+<g transform="rotate(-10.7 1053.2 754.7)"><rect class="relbg" x="1028.9" y="738.7" width="48.6" height="15" rx="2"/><text class="relt" x="1053.2" y="754.7" dy="-4">&lt;&lt;extend&gt;&gt;</text></g>
+<g transform="rotate(4.3 1052.0 832.0)"><rect class="relbg" x="1027.7" y="816.0" width="48.6" height="15" rx="2"/><text class="relt" x="1052.0" y="832.0" dy="-4">&lt;&lt;extend&gt;&gt;</text></g>
+<g transform="rotate(1.6 1051.8 983.3)"><rect class="relbg" x="1027.5" y="967.3" width="48.6" height="15" rx="2"/><text class="relt" x="1051.8" y="983.3" dy="-4">&lt;&lt;extend&gt;&gt;</text></g>
+<circle class="actor" cx="95" cy="514" r="16"/>
+<line class="actor" x1="95" y1="530" x2="95" y2="574"/>
+<line class="actor" x1="69" y1="546" x2="121" y2="546"/>
+<line class="actor" x1="95" y1="574" x2="75" y2="610"/>
+<line class="actor" x1="95" y1="574" x2="115" y2="610"/>
+<text class="actort" x="95" y="634">USER</text>
+<circle class="actor" cx="1465" cy="154" r="16"/>
+<line class="actor" x1="1465" y1="170" x2="1465" y2="214"/>
+<line class="actor" x1="1439" y1="186" x2="1491" y2="186"/>
+<line class="actor" x1="1465" y1="214" x2="1445" y2="250"/>
+<line class="actor" x1="1465" y1="214" x2="1485" y2="250"/>
+<text class="actort" x="1465" y="274">ADMIN</text>
+<text class="cap" x="780.0" y="1094">Figure 2. Use Case Diagram</text>
+</svg>

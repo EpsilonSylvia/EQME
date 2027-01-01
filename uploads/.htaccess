@@ -1,0 +1,46 @@
+# Uploads are user-supplied files. Nothing in this folder should ever be
+# executed as code.
+#
+# api/upload-picture.php already validates the MIME type from the file's
+# actual bytes and regenerates the filename from a whitelist, so a .php
+# file cannot be stored here under normal circumstances. This is the second
+# layer: even a valid image can carry PHP source in its metadata (a
+# "polyglot" file), which is harmless right up until something executes it.
+#
+# WHAT WAS REMOVED AND WHY
+# This file used to begin with `php_flag engine off` inside <IfModule
+# mod_php.c> guards, and end with `Options -ExecCGI`. On InfinityFree —
+# LiteSpeed, with PHP running as CGI — those produced a 500 for everything
+# in this folder. Not a 404: the directory listing and every image in it
+# returned Internal Server Error, so a perfectly good uploaded photograph
+# came back as a server error and the profile page rendered its alt text.
+#
+# The <IfModule> guards did not help. LiteSpeed answers to mod_php.c and
+# then rejects php_flag anyway, and an unsupported directive in .htaccess
+# fails the whole file rather than being skipped.
+#
+# Nothing was lost by removing them. php_flag has no effect on PHP running
+# as CGI, which is exactly the configuration here, so it was never doing
+# the job it appeared to do. The FilesMatch rules below are the actual
+# protection and work on both servers: the first refuses to serve anything
+# script-like, and the second permits only the three image types the
+# uploader accepts. A file that is neither matches neither rule and is
+# served as a plain download rather than run.
+
+<FilesMatch "\.(?i:php|phtml|php3|php4|php5|php7|phps|pht|cgi|pl|py|asp|aspx|sh)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(?i:jpe?g|png|webp)$">
+    Require all granted
+</FilesMatch>
+
+# No directory listing, so the folder does not enumerate everyone's photos
+# to anyone who guesses the path. Kept because the root .htaccess uses the
+# same directive and the site serves correctly, so Options is permitted
+# here -- it was -ExecCGI specifically that was not.
+Options -Indexes
+
+# Serves any stray .php as text rather than running it, on servers where
+# the deny above is somehow not applied.
+AddType text/plain .php .phtml .php3 .php4 .php5 .php7 .phps

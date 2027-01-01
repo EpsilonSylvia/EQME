@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <meta charset="UTF-8">
+    <title>Past Test</title>
+
+    <script>if(localStorage.getItem("theme")==="dark"){document.documentElement.setAttribute("data-theme","dark");}</script>
+    <link rel="stylesheet" href="css/style.css?v=20261016b">
+
+  </head>
+
+  <!-- One sitting from the history, laid out the way Your Results is laid
+       out, because a past test is the same kind of thing as the current
+       one and reading it should not mean learning a second page.
+
+       The address carries ?id=<assessment>. Nothing is trusted from it:
+       api/recommendations.php matches the id against the rows belonging
+       to the signed-in user and answers 404 when it is not one of
+       theirs. -->
+  <body data-requires-login>
+
+    <nav class="navbar">
+
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="EqualizeME logo" class="logo-light">
+        <img src="images/logo-dark.png" alt="EqualizeME logo" class="logo-dark">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="test.html">Sound Test</a></li>
+        <li class="nav-group">
+          <a href="results.html">Results</a>
+          <ul class="nav-submenu">
+            <li><a href="profile-history.html">Report</a></li>
+          </ul>
+        </li>
+        <li><a href="recommendations.html">Recommendations</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="profile-menu">
+          <button class="profile-avatar" id="profileAvatarBtn"
+            aria-haspopup="true" aria-expanded="false">
+            👤
+          </button>
+          <div class="dropdown" id="profileDropdown">
+            <div class="signed-in" id="nav-signed-in" hidden></div>
+            <a href="profile.html" id="nav-profile">Profile</a>
+            <a href="profile-history.html" id="nav-history" style="display:none;">Report</a>
+            <a href="admin.html" id="nav-admin" style="display:none;">Admin</a>
+            <a href="login.php" id="nav-login">Login</a>
+            <a href="login.php?tab=register" id="nav-register">Register</a>
+            <a href="logout.php" id="nav-logout" class="dropdown-logout"
+              style="display:none;">Logout</a>
+          </div>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="theme-toggle"
+        aria-label="Toggle dark mode">🌙</button>
+
+    </nav>
+
+    <section class="section">
+
+      <h1 class="section-title">Past Test</h1>
+
+      <!-- Filled from the response, not from the address bar, so the date
+           on screen is the date of the row that was actually loaded. -->
+      <p class="session-when" id="session-when">Loading...</p>
+
+      <!-- No scope toggle here, deliberately. This page is one sitting by
+           definition; offering "all my tests" on it would be offering to
+           turn it into a different page. -->
+
+      <div class="result-block" id="preference-block" hidden>
+        <h2 class="result-heading">Preference Profile</h2>
+        <p class="result-sub" id="preference-summary"></p>
+        <div class="band-cards" id="preference-bands"></div>
+      </div>
+
+      <div class="result-block" id="target-block" hidden>
+        <h2 class="result-heading">Preference Target</h2>
+        <p class="result-sub">
+          The curve this test on its own produced.
+        </p>
+        <div class="target-chart-wrap">
+          <canvas id="target-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- The recommendations as this test alone would have produced them,
+           which is not necessarily what the Recommendations page shows
+           today: that one is built from every sitting together. Saying so
+           is the point of the subtitle. -->
+      <div class="result-block" id="iem-block" hidden>
+        <h2 class="result-heading">What This Test Recommended</h2>
+        <p class="result-sub">
+          Matched against this test alone. Your current recommendations use
+          every test together, so they may differ.
+        </p>
+        <div class="iem-grid" id="iem-grid"></div>
+      </div>
+
+      <div class="results-actions">
+        <a class="results-cta" href="profile-history.html">Back to all tests</a>
+        <a class="results-secondary" href="results.html">Your current results</a>
+      </div>
+
+    </section>
+
+    <section class="section hearing-section" id="hearing-block" hidden></section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <script src="js/script.js?v=20261016b"></script>
+
+  </body>
+</html>
